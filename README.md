@@ -1,105 +1,85 @@
-# AI-based-ECG-analyzed-platform
-# ECG Analyzer – AI-Based ECG Analysis System
+# Overview
+The ECG Analyzer is a web application that predicts heart diseases from uploaded electrocardiogram images using ResNet50, a deep learning model with **94.84%** accuracy and **24.55%** loss. It enhances cardiac diagnostics for healthcare professionals and offers a reliable tool for medical students to analyze ECG data.
 
-## 📌 Project Overview
+![Project Screenshot](https://github.com/HebaHamdan2/DEVELOPING-AN-ECG-ANALYZER-SYSTEM-USING-AI-IN-PALESTINE/blob/main/frontend/public/assets/logo2-removebg-preview.png)
 
-ECG Analyzer is an AI-based project designed to analyze Electrocardiogram (ECG) signals and help identify potential cardiac abnormalities through automated analysis.
+# Dataset
 
-The project combines a frontend interface and backend services to provide an organized platform for ECG analysis, data processing, and result presentation.
+The dataset used in this project is the **Ch. Pervaiz Elahi Institute of Cardiology Multan Dataset** (Khan & Hussain, 2021). 
+It contains a total of 928 images categorized into four classes:
+- **ECG Images of Myocardial Infarction Patients**
+- **ECG Images of Patients with Abnormal Heartbeat**
+- **ECG Images of Patients with a History of MI (Myocardial Infarction)**
+- **Normal Person ECG Images**
 
-## 🎯 Objectives
+This diverse dataset ensures that the model can effectively distinguish between different types of heart conditions.
 
-- Analyze ECG data using computational techniques.
-- Support automated identification of potential ECG abnormalities.
-- Provide a user-friendly interface for interacting with the system.
-- Integrate frontend and backend components.
-- Present analysis results in an understandable format.
+You can access the dataset [here](https://data.mendeley.com/datasets/gwbz3fsgp8/2).
 
-## 🛠️ Technologies Used
+# Features
 
-- **Frontend:** React.js
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB
-- **Programming Languages:** JavaScript
-- **Version Control:** Git and GitHub
+- **User Authentication:**
+  - **Sign Up:** Users can create a new account.
+  - **Login:** Existing users can log in using their credentials.
+  - **Password Reset:** Users can reset their password via email.
 
-## 📂 Project Structure
+- **Role-Based Access:**
+  - **Healthcare Professionals:** 
+    - **Diagnosis:** Ability to log in, access the upload page, and receive diagnoses for uploaded ECG images.
+    - **Access:** Can only access the upload page for image analysis.
+  - **Medical Students:** 
+    - **Diagnosis:** Similar functionality as healthcare professionals for uploading ECG images and receiving diagnoses.
+    - **Educational Resources:** Authorized to access an additional page with explanations on how to read and interpret ECG images.
+    - **Access:** Can view both the upload page and the educational explanation page.
 
-```text
-ECG-Analyzer/
-│
-├── frontend/          # Frontend application
-├── backend/           # Backend application
-├── thesis/            # Project documentation
-│
-├── package.json       # Project dependencies
-├── package-lock.json  # Dependency lock file
-├── README.md          # Project documentation
-└── .gitignore         # Ignored files
-```
+- **ECG Image Upload:**
+  - **Upload Page:** Allows users to upload ECG images for analysis.
+  - **Supported File Extensions:** Only images with the following extensions are accepted: `.png`, `.jpeg`, `.webp`.
 
-## ✨ Key Features
+- **Educational Page:**
+  - **Explanation of ECG Images:** Provides detailed explanations and guidance on how to read ECG images, including descriptions of the four dataset categories:
+    - **ECG Images of Myocardial Infarction Patients**
+    - **ECG Images of Patients with Abnormal Heartbeat**
+    - **ECG Images of Patients with a History of MI (Myocardial Infarction)**
+    - **Normal Person ECG Images**
+  - **Restricted Access:** Only accessible to medical students.
 
-- ECG analysis platform.
-- Frontend and backend integration.
-- Organized project architecture.
-- Backend API integration.
-- Database connectivity using MongoDB.
+- **Error Handling:**
+  - **Page Not Found:** Proper error handling for non-existent pages to enhance user experience.
 
-*Note: Update these features to match the functionalities actually implemented in your project.*
+These features ensure that the application provides tailored functionality based on user roles, supports specific image formats, and includes comprehensive error handling.
 
-## ⚙️ Installation and Setup
+# Technologies
 
-### 1. Clone the Repository
+- **Deep Learning Model:**
+  - **Model:** ResNet50
+  - **Training:** The model is trained on a dataset divided into 70% training, 10% validation, and 20% testing.
+  - **Image Preprocessing:** Conducted using Python and Jupyter Notebook, achieving an accuracy of **94.84%** and a loss of **24.55%** after extensive experimentation.
 
-```bash
-git clone https://github.com/YOUR_USERNAME/ECG-Analyzer.git
-```
+- **Backend:**
+  - **Framework:** Node.js with Express.js
+  - **Database:** MongoDB, utilizing Mongoose for managing user accounts and data.
+  - **Authentication:** Implemented using `bcryptjs` for password hashing and `jsonwebtoken` for token-based authentication.
+  - **Email Verification:** Managed with `nodemailer` for sending verification and confirmation emails.
+  - **File Upload and Validation:** Handled by `multer` for secure image uploads.
+  - **Data Validation:** Performed using `joi` to ensure the integrity of incoming data.
+  - **Verification Code Generation:** Utilized `nanoid` for generating unique verification codes during password resets.
+  - **Child Process Management:** Leveraged `spawn` from the `child_process` module to execute prediction functions upon image upload.
+  - **Environment Configuration:** Managed with `dotenv` for handling environment variables.
+  - **Cross-Origin Resource Sharing (CORS):** Implemented using the `cors` package to handle cross-origin requests.
 
-### 2. Navigate to Project Directory
+- **Frontend:**
+  - **Library**: React.js
+  - **Form Management and Validation:** Utilized `formik` for form handling and `yup` for schema validation prior to backend submission.
+  - **SEO:** Managed with `react-helmet` for controlling meta tags and improving search engine optimization.
+  - **Notifications:** Implemented with `react-hot-toast` for displaying real-time errors and messages to users.
+  - **HTTP Requests:** Handled with `axios` for making API requests.
+  - **Styling:** Applied `bootstrap` for responsive design and user interface styling.
+  - **Result Display:** Used `sweetalert2` for presenting results and alerts to users.
+  - **Development Workflow:** Managed with `concurrently` for running both frontend and backend simultaneously during development.
 
-```bash
-cd ECG-Analyzer
-```
+This technology stack ensures a robust, secure, and efficient web application, providing a seamless and professional experience for users.
 
-### 3. Install Dependencies
-
-```bash
-npm install
-```
-
-### 4. Configure Environment Variables
-
-Create a `.env` file in the appropriate project directory and configure the required environment variables.
-
-Never upload your `.env` file or expose passwords and API keys.
-
-### 5. Start the Application
-
-Run the frontend and backend using their respective startup commands defined in their package.json files.
-
-## 📸 Screenshots
-
-Add screenshots of your ECG Analyzer application here to demonstrate its interface and functionality.
-
-## 🚀 Future Enhancements
-
-- Improved ECG signal analysis.
-- Enhanced visualization of ECG signals.
-- Additional machine learning capabilities.
-- Improved reporting and result presentation.
-- Better user experience and performance.
-
-## ⚠️ Disclaimer
-
-This project is developed for educational and research purposes. It is not intended to replace professional medical diagnosis or clinical evaluation.
-
-## 👨‍💻 Developer
-
-**Kapil Rokade**
-
-GitHub: https://github.com/Kapilrokade
-
----
-
-⭐ If you find this project interesting, consider giving the repository a star!
+# Thesis
+For a detailed explanation of the project, including its objectives, methodologies, implementations, and results, please refer to the comprehensive thesis document available
+[here](https://github.com/HebaHamdan2/DEVELOPING-AN-ECG-ANALYZER-SYSTEM-USING-AI-IN-PALESTINE/blob/main/thesis/GraduationProject-Thesis.pdf).
